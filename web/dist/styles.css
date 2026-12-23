@@ -532,6 +532,8 @@ button, input, textarea {
 .pillar-tile-head {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--muted);
