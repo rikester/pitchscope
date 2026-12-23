@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PitchScope — White-Label Report Studio</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <a href="#report-canvas" class="skip-link">Skip to audit report</a>
+
+  <header class="studio-bar no-print">
+    <div class="studio-brand">
+      <span class="brand-mark" aria-hidden="true">PS</span>
+      <div>
+        <strong>PitchScope Report Studio</strong>
+        <span id="studio-plan-pill" class="plan-pill">FREE TIER</span>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <label class="inline-select" for="audit-selector">
+        <span>Audit:</span>
+        <select id="audit-selector"></select>
+      </label>
+
+      <label class="inline-select" for="compare-selector">
+        <span>Compare vs:</span>
+        <select id="compare-selector">
+          <option value="">None (Single Report)</option>
+        </select>
+      </label>
+
+      <button id="print-pdf-btn" type="button" class="btn-primary">Print / Save PDF</button>
+      <button id="download-html-btn" type="button" class="btn-secondary">Export HTML</button>
+      <button id="export-csv-btn" type="button" class="btn-secondary">Export CRM CSV</button>
+      <button id="open-pro-dialog-btn" type="button" class="btn-accent-outline">Unlock Pro</button>
+    </div>
+  </header>
+
+  <div id="toast-region" class="toast-bar no-print" role="status" aria-live="polite" hidden></div>
+
+  <div class="studio-layout">
+    <aside class="brand-sidebar no-print" aria-label="White-label branding and tools">
+      <section class="side-card">
+        <h2>White-Label Agency Brand</h2>
+        <p class="hint" id="whitelabel-hint">Configure your agency branding below. Free users can preview live; Pro removes the PitchScope watermark on exported PDF/HTML reports.</p>
+
+        <form id="brand-form">
+          <div class="field">
+            <label for="brand-name">Agency / Consultant Name</label>
+            <input id="brand-name" name="name" type="text" placeholder="Northwind Digital Studio" autocomplete="organization">
+          </div>
+
+          <div class="field">
+            <label for="brand-sender">Your Name (for Pitch Email)</label>
+            <input id="brand-sender" name="senderName" type="text" placeholder="Alex Morgan" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="brand-tagline">Report Eyebrow Tagline</label>
+            <input id="brand-tagline" name="tagline" type="text" placeholder="Website, AI Search (GEO) & WCAG Audit Report">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="brand-color">Accent Color</label>
+              <input id="brand-color" name="accentColor" type="color" value="#D9480F">
+            </div>
+            <div class="field">
+              <label for="brand-email">Contact Email</label>
+              <input id="brand-email" name="contactEmail" type="email" placeholder="hello@agency.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="brand-cta-label">Report CTA Button Label</label>
+            <input id="brand-cta-label" name="ctaLabel" type="text" placeholder="Book a 48-Hour Fix Sprint">
+          </div>
+
+          <div class="field">
+            <label for="brand-cta-url">Report CTA / Booking Link</label>
+            <input id="brand-cta-url" name="ctaUrl" type="url" placeholder="https://youragency.com/audit-sprint" autocomplete="url">
+          </div>
+
+          <div class="field">
+            <label for="brand-note">Custom Executive Summary Note</label>
+            <textarea id="brand-note" name="executiveNote" rows="3" placeholder="Optional custom executive summary shown at the top of the report..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="brand-logo">Agency Logo (PNG/SVG/WEBP, stored locally)</label>
+            <input id="brand-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <button id="clear-logo-btn" type="button" class="btn-text" hidden>Remove logo</button>
+          </div>
+
+          <button type="submit" class="btn-secondary full-width">Save Brand Profile</button>
+        </form>
+      </section>
+
+      <section class="side-card">
+        <h2>Auto-Generated Cold Pitch</h2>
+        <p class="hint">Pre-filled with the top 3 real issues found on this exact site.</p>
+        <div class="field">
+          <label for="pitch-subject">Email Subject</label>
+          <input id="pitch-subject" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="pitch-body">Email Body</label>
+          <textarea id="pitch-body" rows="8"></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="copy-pitch-full" type="button" class="btn-primary">Copy Full Email</button>
+          <button id="copy-md-full" type="button" class="btn-secondary">Copy Markdown</button>
+        </div>
+      </section>
+
+      <section class="side-card danger-card">
+        <h2>Local Privacy Controls</h2>
+        <p class="hint">All audits and branding stay strictly on your device in local browser storage.</p>
+        <button id="clear-all-btn" type="button" class="btn-danger-outline full-width">Clear All Saved Audits &amp; Brand Data</button>
+      </section>
+    </aside>
+
+    <main id="report-canvas" class="report-canvas" tabindex="-1">
+      <div id="empty-state" class="empty-state" hidden>
+        <h1>No Audits Saved Yet</h1>
+        <p>Click the PitchScope toolbar icon on any website to run a live 42-point audit, or load a realistic agency sample below to test white-label exports right now.</p>
+        <button id="load-sample-btn" type="button" class="btn-primary">Load Realistic Sample Audit</button>
+      </div>
+
+      <article id="dossier" class="dossier" hidden>
+        <header class="masthead">
+          <div class="masthead-left">
+            <div class="brand-lockup">
+              <img id="doc-logo" class="doc-logo" alt="Agency logo" hidden>
+              <span id="doc-brand-name" class="doc-brand-name">PitchScope</span>
+              <span id="watermark-badge" class="watermark-tag">FREE PREVIEW WATERMARK</span>
+            </div>
+            <div id="doc-tagline" class="eyebrow">Website, AI Search (GEO) &amp; WCAG Audit Report</div>
+            <h1 id="doc-domain">example.com</h1>
+            <div id="doc-meta-line" class="url-line"></div>
+          </div>
+
+          <div class="score-box">
+            <div id="doc-score" class="score-num">0</div>
+            <div id="doc-grade" class="score-grade">GRADE F</div>
+            <div id="doc-counts" class="score-sub">0/42 PASS</div>
+          </div>
+        </header>
+
+        <section id="doc-exec-note" class="exec-note" aria-label="Executive summary"></section>
+
+        <section id="diff-section" class="diff-section" aria-label="Before and after comparison" hidden>
+          <h2>Before vs. After Progress Report</h2>
+          <div id="diff-summary" class="diff-summary"></div>
+          <div id="diff-pillars" class="diff-pillars"></div>
+          <div id="diff-resolved" class="diff-resolved"></div>
+        </section>
+
+        <section aria-label="Five pillar scores">
+          <div id="doc-pillars" class="pillars-grid"></div>
+        </section>
+
+        <section class="report-section">
+          <div class="sec-bar">
+            <h2>Top Priority Quick Wins</h2>
+            <span id="doc-qw-count" class="label-mono"></span>
+          </div>
+          <div id="doc-quickwins" class="qw-grid"></div>
+        </section>
+
+        <section class="report-section">
+          <div class="sec-bar">
+            <h2>Complete 42-Point Diagnostic Ledger</h2>
+            <div class="filter-group no-print" role="group" aria-label="Filter checks by status">
+              <button type="button" class="filter-chip active" data-filter="all">All</button>
+              <button type="button" class="filter-chip" data-filter="fail">Fail</button>
+              <button type="button" class="filter-chip" data-filter="warn">Warn</button>
+              <button type="button" class="filter-chip" data-filter="pass">Pass</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Complete audit checks table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">Check &amp; Pillar</th>
+                  <th scope="col">Observed Signal</th>
+                  <th scope="col">Recommended Fix</th>
+                </tr>
+              </thead>
+              <tbody id="doc-checks-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cta-banner">
+          <div>
+            <h2>Ready to fix these high-impact issues?</h2>
+            <p id="doc-cta-sub">Addressing the prioritized quick wins above unlocks faster indexing, AI citations, and higher landing page conversion.</p>
+          </div>
+          <a id="doc-cta-btn" class="btn-cta-link" href="https://pitchscope.louis-gilson.workers.dev" target="_blank" rel="noopener noreferrer">Review Remediation Plan</a>
+        </section>
+
+        <footer class="doc-footer">
+          <span id="doc-footer-left">Generated by PitchScope</span>
+          <span id="doc-footer-right"></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <dialog id="pro-dialog" aria-labelledby="pro-dialog-title">
+    <div class="dialog-head">
+      <h2 id="pro-dialog-title">Unlock PitchScope Pro</h2>
+      <button id="close-pro-dialog" type="button" class="btn-ghost" aria-label="Close Pro dialog">Close</button>
+    </div>
+    <p class="dialog-lead">Turn every site audit into a clean, agency-branded client proposal with zero watermarks.</p>
+    <ul class="pro-perks">
+      <li>100% white-label PDF &amp; standalone HTML exports (your logo, brand color, custom CTA)</li>
+      <li>Unlimited saved audit history &amp; Before/After client progress reports</li>
+      <li>Bulk CRM prospect CSV export with pre-written personalized cold pitch emails</li>
+    </ul>
+
+    <div class="pro-buy-box">
+      <div>
+        <strong>Founder Pass — $39 one-time</strong>
+        <div class="hint">Self-serve checkout · Instant license key · All future v1 updates</div>
+      </div>
+      <a id="pro-checkout-btn" class="btn-primary inline-link" href="https://pitchscope.louis-gilson.workers.dev/#pricing" target="_blank" rel="noopener noreferrer">Get Pro Key</a>
+    </div>
+
+    <form id="license-form" class="license-form">
+      <label for="license-key-input">Already have a Pro license key?</label>
+      <div class="license-row">
+        <input id="license-key-input" type="text" placeholder="PSPRO-XXXXXX-XXXXXXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+        <button id="verify-key-btn" type="submit" class="btn-secondary">Activate</button>
+      </div>
+      <p id="license-feedback" class="license-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="report.js"></script>
+</body>
+</html>

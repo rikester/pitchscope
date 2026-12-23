@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | PitchScope</title>
+  <meta name="description" content="PitchScope Privacy Policy for the Chrome, Edge, and Firefox browser extension and web audit utility.">
+  <link rel="canonical" href="https://pitchscope.louis-gilson.workers.dev/privacy">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text">PitchScope</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/sample-report">Sample Report</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:780px;padding:48px 20px 64px;">
+    <p class="eyebrow">PRIVACY POLICY</p>
+    <h1>PitchScope Privacy Policy</h1>
+    <p class="mono-muted" style="margin-bottom:24px;">Last updated: December 23, 2026</p>
+
+    <h2>1. Browser Extension — Local-First, Zero Data Collection</h2>
+    <p>The PitchScope browser extension (Chrome, Microsoft Edge, and Firefox) is designed to run entirely on your local device:</p>
+    <ul>
+      <li><strong>No browsing history or telemetry:</strong> PitchScope does not track your browsing history, run background page scrapers, inject ads, or transmit audited webpage contents to our servers.</li>
+      <li><strong>On-demand page inspection only:</strong> Using the <code>activeTab</code> and <code>scripting</code> permissions, PitchScope inspects the active tab only when you explicitly click the extension icon.</li>
+      <li><strong>Local storage only:</strong> Saved audit reports, custom agency branding, and uploaded agency logos are stored exclusively on your device inside <code>chrome.storage.local</code>. We never sync or transmit them off your device.</li>
+      <li><strong>User deletion controls:</strong> You can delete all locally stored audit history and brand settings at any time by clicking <em>Clear All Saved Audits &amp; Brand Data</em> inside the Report Studio or by uninstalling the extension.</li>
+    </ul>
+
+    <h2>2. Optional Pro License Verification</h2>
+    <p>If you purchase a PitchScope Pro license and enter your license key in the extension, the extension sends only the license key string via HTTPS POST to <code>https://pitchscope.louis-gilson.workers.dev/api/verify-license</code> to confirm validity. No browsing data, personal profile, or audited website URLs are included in that request.</p>
+
+    <h2>3. Live Web Scanner (pitchscope.louis-gilson.workers.dev)</h2>
+    <p>When you explicitly submit a public website URL in the optional web scanner on our homepage, our Cloudflare Worker fetches that public URL, its <code>/robots.txt</code>, and its <code>/llms.txt</code> to compute the audit report and returns the result immediately in the HTTP response. Submitted URLs and report results are not stored in a database or sold to third parties.</p>
+
+    <h2>4. Third-Party Services &amp; Data Sharing</h2>
+    <p>PitchScope does not sell, rent, or share user data with third parties, advertisers, or data brokers. Payments for Pro licenses are processed directly by our third-party payment processor (Stripe), subject to Stripe’s privacy policy.</p>
+
+    <h2>5. Contact</h2>
+    <p>Questions about privacy or data handling? Email <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 PitchScope</span>
+      <a href="/">← Return to PitchScope</a>
+    </div>
+  </footer>
+</body>
+</html>

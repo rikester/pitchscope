@@ -1,0 +1,22 @@
+# PitchScope
+
+> 1-click white-label Website, AI Search (GEO), Speed, Conversion (CRO), and WCAG 2.2 Accessibility Audit & Client Proposal Report Generator for agencies and independent web/SEO consultants.
+
+## Core Capabilities
+- 42-point live webpage diagnostic across 5 weighted pillars: SEO & Discoverability, AI Search & GEO Readiness (/llms.txt, robots.txt AI crawlers, JSON-LD entities), Speed & Core Web Vitals, Conversion & UX (CRO), and WCAG 2.2 Accessibility & Trust.
+- 100% local-first Manifest V3 browser extension for Chrome, Microsoft Edge, and Firefox (minimal permissions: activeTab, scripting, storage only).
+- White-label client PDF and standalone HTML report generator with custom agency logo, brand color, executive summary, and CTA link.
+- Auto-generated 4-line personalized agency cold pitch email grounded in the top 3 real issues found on each prospect's site.
+- Before vs. After progress comparison reports and bulk CRM prospect CSV export.
+
+## Pricing
+- Free Tier: $0 forever — unlimited 42-point browser audits, live web scanner, pitch email generator, and Markdown/preview exports.
+- PitchScope Pro Founder Pass: $39 one-time — watermark-free white-label PDF/HTML exports, unlimited local audit history, Before/After diffs, and bulk CRM CSV exports.
+
+## Canonical Pages
+- Homepage & Live URL Auditor: https://pitchscope.louis-gilson.workers.dev/
+- Interactive White-Label Sample Report: https://pitchscope.louis-gilson.workers.dev/sample-report
+- Privacy Policy: https://pitchscope.louis-gilson.workers.dev/privacy
+- Terms of Service: https://pitchscope.louis-gilson.workers.dev/terms
+- Public Source Repository: https://github.com/rikester/pitchscope
+- Support Contact: louis.gilson@gmail.com

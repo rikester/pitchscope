@@ -1,0 +1,12 @@
+{
+  "name": "pitchscope",
+  "account_id": "f7cc374261c8662e99e9dfa3e138c7c2",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PitchScope Audit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">PS</span>
+      <div>
+        <h1>PitchScope</h1>
+        <p class="subtitle">42-Point Website, AI Search &amp; WCAG Audit</p>
+      </div>
+    </div>
+    <span id="plan-badge" class="plan-pill">FREE</span>
+  </header>
+
+  <main id="main-view">
+    <section class="target-bar" aria-label="Active page">
+      <div class="target-meta">
+        <span class="label-mono">ACTIVE PAGE</span>
+        <div id="target-domain" class="target-domain">Scanning active tab...</div>
+      </div>
+      <button id="rescan-btn" type="button" class="btn-ghost">Re-scan</button>
+    </section>
+
+    <div id="status-region" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="loading-view" class="loading-card">
+      <progress aria-label="Running website audit"></progress>
+      <p>Inspecting DOM, AI search crawlers, Core Web Vitals, CRO &amp; WCAG contrast...</p>
+    </section>
+
+    <section id="error-view" class="error-card" hidden>
+      <h2>Cannot Audit This Tab</h2>
+      <p id="error-message">Open any standard http:// or https:// website tab and click PitchScope again.</p>
+      <button id="open-history-from-err" type="button" class="btn-secondary">Open Saved Audits &amp; Studio</button>
+    </section>
+
+    <div id="results-view" hidden>
+      <section class="score-hero" aria-label="Audit score summary">
+        <div class="score-dial">
+          <div id="overall-score" class="score-number">--</div>
+          <div id="overall-grade" class="score-grade">GRADE --</div>
+        </div>
+        <div class="score-breakdown">
+          <div class="stat-row">
+            <span class="chip chip-pass" id="count-pass">0 PASS</span>
+            <span class="chip chip-warn" id="count-warn">0 WARN</span>
+            <span class="chip chip-fail" id="count-fail">0 FAIL</span>
+          </div>
+          <p id="score-caption" class="score-caption"></p>
+          <div class="hero-actions">
+            <button id="open-studio-btn" type="button" class="btn-primary">Open White-Label Report</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Pillar scorecard">
+        <div class="section-head">
+          <h2>5-Pillar Scorecard</h2>
+          <span class="label-mono">0–100 WEIGHTED</span>
+        </div>
+        <div id="pillar-list" class="pillar-list"></div>
+      </section>
+
+      <section class="card" aria-label="Top quick wins">
+        <div class="section-head">
+          <h2>Top Priority Fixes</h2>
+          <span id="qw-count" class="label-mono">TOP 3</span>
+        </div>
+        <ul id="quickwins-list" class="quickwins-list"></ul>
+      </section>
+
+      <section class="quick-actions" aria-label="Export actions">
+        <button id="copy-pitch-btn" type="button" class="btn-secondary">Copy Pitch Email</button>
+        <button id="copy-md-btn" type="button" class="btn-secondary">Copy Markdown</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="popup-footer">
+    <button id="open-studio-footer" type="button" class="link-btn">Report Studio &amp; History (<span id="saved-count">0</span>)</button>
+    <a id="upgrade-link" href="https://pitchscope.louis-gilson.workers.dev/#pricing" target="_blank" rel="noopener noreferrer">Upgrade to Pro</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

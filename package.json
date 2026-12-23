@@ -1,0 +1,23 @@
+{
+  "name": "pitchscope",
+  "version": "1.0.0",
+  "description": "1-click white-label Website, AI Search (GEO), CRO, Performance & WCAG Accessibility Audit Report Generator for agencies and consultants.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build-packages.mjs",
+    "deploy": "npx --yes wrangler deploy",
+    "keygen": "node scripts/generate-license-key.mjs"
+  },
+  "keywords": [
+    "chrome-extension",
+    "website-audit",
+    "seo-audit",
+    "ai-search",
+    "geo-audit",
+    "wcag-accessibility",
+    "white-label-report"
+  ],
+  "author": "Louis Gilson",
+  "license": "MIT"
+}
