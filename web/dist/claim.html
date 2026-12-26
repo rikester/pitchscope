@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim Your PitchScope Pro License Key | PitchScope</title>
+  <meta name="description" content="Retrieve your PitchScope Pro Founder Pass license key after checkout and activate watermark-free white-label PDF exports.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text">PitchScope</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Live Audit</a></li>
+          <li><a href="/ai-search-audit">AI Search Check</a></li>
+          <li><a href="/agency-pitch-generator">Pitch Generator</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:720px;padding:56px 20px 72px;">
+    <p class="eyebrow">PITCHSCOPE PRO · FOUNDER PASS</p>
+    <h1>Claim Your Pro License Key</h1>
+    <p class="lead">Your payment confirmation unlocks 100% white-label PDF &amp; HTML exports, Before vs. After progress diffs, and bulk CRM prospect CSV exports across Chrome, Edge, and Firefox.</p>
+
+    <div id="claim-status" class="status-msg" role="status" aria-live="polite">Checking your Stripe checkout session...</div>
+
+    <section id="key-box" class="result-card" hidden>
+      <span class="mono-tag">YOUR VERIFIED LICENSE KEY</span>
+      <div style="margin:12px 0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <code id="claimed-key" style="font-size:1.35rem;font-weight:800;padding:12px 16px;background:#F8F7F4;border:1.5px solid #111315;border-radius:8px;letter-spacing:0.05em;"></code>
+        <button id="copy-key-btn" type="button" class="btn btn-primary">Copy License Key</button>
+      </div>
+      <h2>How to activate in 20 seconds</h2>
+      <ol class="steps-list">
+        <li>Install the PitchScope extension (<a href="https://github.com/rikester/pitchscope/releases/latest" target="_blank" rel="noopener noreferrer">latest Chrome/Edge &amp; Firefox builds</a>).</li>
+        <li>Click the PitchScope icon on any site and open <strong>Report Studio</strong>.</li>
+        <li>Click <strong>Unlock Pro</strong> in the top bar, paste your key above, and click <strong>Activate</strong>.</li>
+      </ol>
+      <p class="mono-muted">Save a copy of this key for your records. Support: <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></p>
+    </section>
+  </main>
+
+  <script>
+    (async () => {
+      const status = document.getElementById('claim-status');
+      const keyBox = document.getElementById('key-box');
+      const keyEl = document.getElementById('claimed-key');
+      const sessionId = new URLSearchParams(window.location.search).get('session_id') || '';
+
+      if (!sessionId) {
+        status.classList.add('is-error');
+        status.textContent = 'No checkout session ID found in this link. Open this page directly from your Stripe confirmation redirect, or email louis.gilson@gmail.com with your receipt.';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/claim-key?session_id=${encodeURIComponent(sessionId)}`);
+        const data = await res.json();
+        if (res.ok && data.ok && data.key) {
+          status.textContent = 'Payment verified! Your PitchScope Pro Founder Pass key is ready below.';
+          keyEl.textContent = data.key;
+          keyBox.hidden = false;
+        } else {
+          status.classList.add('is-error');
+          status.textContent = data.error || 'Unable to verify checkout session right now. Email louis.gilson@gmail.com with your Stripe receipt.';
+        }
+      } catch {
+        status.classList.add('is-error');
+        status.textContent = 'Network error checking payment status. Refresh in a moment or email louis.gilson@gmail.com.';
+      }
+
+      document.getElementById('copy-key-btn').addEventListener('click', async () => {
+        if (!keyEl.textContent) return;
+        await navigator.clipboard.writeText(keyEl.textContent);
+        status.classList.remove('is-error');
+        status.textContent = 'License key copied to clipboard.';
+      });
+    })();
+  </script>
+</body>
+</html>

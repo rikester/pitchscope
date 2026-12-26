@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Website Audit Cold Pitch Email Generator | PitchScope</title>
+  <meta name="description" content="Scan any prospect website and generate 3 personalized, non-spammy agency cold pitch emails grounded in real SEO, AI Search (GEO), CRO, and WCAG findings.">
+  <link rel="canonical" href="https://pitchscope.louis-gilson.workers.dev/agency-pitch-generator">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Website Audit Cold Pitch Email Generator | PitchScope">
+  <meta property="og:description" content="Turn any prospect URL into 3 evidence-backed cold outreach emails citing real technical, AI search, and conversion leaks.">
+  <meta property="og:url" content="https://pitchscope.louis-gilson.workers.dev/agency-pitch-generator">
+  <meta property="og:image" content="https://pitchscope.louis-gilson.workers.dev/og-image.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text">PitchScope</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">42-Point Audit</a></li>
+          <li><a href="/ai-search-audit">AI Search Check</a></li>
+          <li><a href="/agency-pitch-generator" aria-current="page">Pitch Generator</a></li>
+          <li><a href="/sample-report">Sample PDF</a></li>
+          <li><a href="/#pricing" class="nav-cta">Pro ($39)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" style="padding:44px 0 48px;">
+      <div class="container" style="max-width:960px;">
+        <p class="eyebrow">EVIDENCE-BACKED OUTREACH FOR WEB &amp; SEO AGENCIES</p>
+        <h1>Website Audit Cold Pitch Generator</h1>
+        <p class="lead">
+          Generic "I noticed your site could rank higher" emails get deleted in 2 seconds. Paste a prospect’s URL to scan 42 live checks and generate <strong>3 crisp, proof-backed outreach angles</strong> citing exact issues found on their domain.
+        </p>
+
+        <form id="pitch-form" class="audit-form" novalidate>
+          <div class="audit-input-group">
+            <label for="pitch-url">Prospect website URL</label>
+            <div class="audit-row" style="margin-bottom:12px;">
+              <input id="pitch-url" name="url" type="url" placeholder="https://prospect-site.com" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+              <button id="pitch-submit" type="submit" class="btn btn-primary">Scan &amp; Draft 3 Pitches</button>
+            </div>
+            <div class="audit-row">
+              <input id="agency-sender" type="text" placeholder="Your name (optional, e.g. Alex)" autocomplete="name" style="min-height:42px;">
+              <input id="agency-name" type="text" placeholder="Your agency name (optional)" autocomplete="organization" style="min-height:42px;">
+            </div>
+          </div>
+        </form>
+
+        <div id="pitch-status" class="status-msg" role="status" aria-live="polite" hidden></div>
+
+        <section id="pitch-results" hidden style="margin-top:22px;">
+          <div class="feature-grid" id="pitch-cards"></div>
+          <div class="result-card" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div>
+              <strong>Want to attach a watermark-free white-label PDF to every pitch?</strong>
+              <p class="mono-muted" style="margin-top:4px;">PitchScope Pro ($39 one-time) exports branded PDF/HTML dossiers with your logo + bulk CRM CSVs.</p>
+            </div>
+            <a href="/#pricing" class="btn btn-primary">Unlock PitchScope Pro ($39)</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 PitchScope · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></span>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/">42-Point Audit</a></li>
+          <li><a href="/ai-search-audit">AI Search Check</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById('pitch-form');
+      const urlInput = document.getElementById('pitch-url');
+      const senderInput = document.getElementById('agency-sender');
+      const agencyInput = document.getElementById('agency-name');
+      const btn = document.getElementById('pitch-submit');
+      const status = document.getElementById('pitch-status');
+      const results = document.getElementById('pitch-results');
+      const cards = document.getElementById('pitch-cards');
+
+      function setStatus(msg, err = false) {
+        status.textContent = msg;
+        status.classList.toggle('is-error', err);
+        status.hidden = !msg;
+      }
+
+      function pickIssues(checks, pillars) {
+        const list = checks.filter((c) => pillars.includes(c.pillar) && c.status !== 'pass');
+        return list.length ? list.slice(0, 3) : checks.filter((c) => c.status !== 'pass').slice(0, 3);
+      }
+
+      function buildAngleCard(label, subject, body) {
+        const card = document.createElement('article');
+        card.className = 'feature-card';
+        const tag = document.createElement('span');
+        tag.className = 'mono-tag';
+        tag.textContent = label;
+        const h3 = document.createElement('h2');
+        h3.style.fontSize = '1.05rem';
+        h3.style.margin = '8px 0 10px';
+        h3.textContent = subject;
+        const ta = document.createElement('textarea');
+        ta.className = 'pitch-textarea';
+        ta.rows = 11;
+        ta.value = body;
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-secondary full-btn';
+        copyBtn.textContent = 'Copy Email & Subject';
+        copyBtn.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(`Subject: ${subject}\n\n${ta.value}`);
+          setStatus(`Copied "${label}" email to clipboard.`);
+        });
+        card.append(tag, h3, ta, copyBtn);
+        return card;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const raw = urlInput.value.trim();
+        if (!raw) {
+          setStatus('Enter a prospect URL first.', true);
+          urlInput.focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Auditing...';
+        setStatus(`Scanning ${raw} and drafting 3 tailored outreach angles...`);
+        try {
+          const res = await fetch(`/api/audit?url=${encodeURIComponent(raw)}`);
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            setStatus(data.error || 'Audit failed on that URL.', true);
+            return;
+          }
+          const rep = data.report;
+          const signoff = [senderInput.value.trim() || 'Your Name', agencyInput.value.trim()].filter(Boolean).join(' — ');
+
+          const geoIssues = pickIssues(rep.checks, ['aiGeo', 'seo']);
+          const croIssues = pickIssues(rep.checks, ['conversion', 'performance']);
+          const wcagIssues = pickIssues(rep.checks, ['a11ySecurity', 'performance']);
+
+          const fmt = (arr) => arr.map((x, i) => `${i + 1}. ${x.title} (${x.observed})`).join('\n');
+
+          cards.replaceChildren(
+            buildAngleCard(
+              'ANGLE 1 · AI SEARCH & GEO VISIBILITY',
+              `AI search visibility gap on ${rep.domain} (${rep.pillars.aiGeo.score}/100)`,
+              `Hi ${rep.domain} team,\n\nI ran a quick AI search & technical SEO check on ${rep.url}. Your AI/GEO readiness scored ${rep.pillars.aiGeo.score}/100, and ${geoIssues.length} concrete fixes stood out:\n\n${fmt(geoIssues)}\n\nFixing these takes under 48 hours and helps ChatGPT Search, Perplexity, and Google surface your site accurately. Reply "send PDF" if you'd like the full 42-point breakdown.\n\nBest,\n${signoff}`
+            ),
+            buildAngleCard(
+              'ANGLE 2 · CONVERSION & LEAD LEAKS',
+              `Quick conversion findings on ${rep.domain} (${rep.overallScore}/100)`,
+              `Hi ${rep.domain} team,\n\nTook a fast look at ${rep.url} through a 42-point CRO & speed audit (scored ${rep.overallScore}/100 overall). A few quick wins that can lift inbound leads without a full redesign:\n\n${fmt(croIssues)}\n\nHappy to share the full PDF breakdown so your team can patch them directly—just reply "send it".\n\nBest,\n${signoff}`
+            ),
+            buildAngleCard(
+              'ANGLE 3 · WCAG ACCESSIBILITY & TRUST',
+              `Accessibility & speed checklist for ${rep.domain} (${rep.pillars.a11ySecurity.score}/100)`,
+              `Hi ${rep.domain} team,\n\nRan an automated WCAG 2.2 accessibility & security header check on ${rep.url} (Accessibility & Trust score: ${rep.pillars.a11ySecurity.score}/100). Items worth tightening up:\n\n${fmt(wcagIssues)}\n\nIf useful, I can email over the full 42-point report with exact fix instructions—no call needed.\n\nBest,\n${signoff}`
+            )
+          );
+
+          results.hidden = false;
+          setStatus(`Drafted 3 proof-backed outreach angles for ${rep.domain} (${rep.overallScore}/100).`);
+        } catch {
+          setStatus('Network error reaching audit API. Please retry.', true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Scan & Draft 3 Pitches';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

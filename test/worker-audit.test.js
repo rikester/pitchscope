@@ -4,7 +4,8 @@ import {
   validatePublicUrl,
   extractTelemetryFromHtml,
   computeLicenseSignature,
-  verifySignedLicenseKey
+  verifySignedLicenseKey,
+  deriveSessionLicenseKey
 } from '../worker/audit-html.js';
 import { evaluateAudit } from '../extension/src/audit-core.js';
 
@@ -86,4 +87,16 @@ test('HMAC-SHA256 license key signing and verification round-trip', async () => 
   assert.equal(await verifySignedLicenseKey('PSPRO-ABC234-00000000', secret), false);
   assert.equal(await verifySignedLicenseKey(key, 'wrong-secret'), false);
   assert.equal(await verifySignedLicenseKey('NOT-A-KEY', secret), false);
+});
+
+test('deriveSessionLicenseKey produces deterministic, valid signed keys per Stripe session', async () => {
+  const secret = 'test-signing-secret-123';
+  const k1 = await deriveSessionLicenseKey('cs_live_a1B2c3D4e5F6g7H8', secret);
+  const k2 = await deriveSessionLicenseKey('cs_live_a1B2c3D4e5F6g7H8', secret);
+  const k3 = await deriveSessionLicenseKey('cs_live_OTHER_SESSION_99', secret);
+
+  assert.equal(k1, k2);
+  assert.notEqual(k1, k3);
+  assert.match(k1, /^PSPRO-[A-Z0-9]{6}-[A-F0-9]{8}$/);
+  assert.equal(await verifySignedLicenseKey(k1, secret), true);
 });

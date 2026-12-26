@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Search (GEO) &amp; llms.txt Readiness Checker | PitchScope</title>
+  <meta name="description" content="Check if robots.txt blocks GPTBot, ClaudeBot, or PerplexityBot, test /llms.txt discovery, validate JSON-LD entities, and generate a ready-to-paste llms.txt file.">
+  <link rel="canonical" href="https://pitchscope.louis-gilson.workers.dev/ai-search-audit">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free AI Search (GEO) &amp; llms.txt Readiness Checker | PitchScope">
+  <meta property="og:description" content="Inspect AI crawler blocks (GPTBot, ClaudeBot, PerplexityBot), /llms.txt, and JSON-LD schema on any public website in 5 seconds.">
+  <meta property="og:url" content="https://pitchscope.louis-gilson.workers.dev/ai-search-audit">
+  <meta property="og:image" content="https://pitchscope.louis-gilson.workers.dev/og-image.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text">PitchScope</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">42-Point Audit</a></li>
+          <li><a href="/ai-search-audit" aria-current="page">AI Search Check</a></li>
+          <li><a href="/agency-pitch-generator">Pitch Generator</a></li>
+          <li><a href="/sample-report">Sample PDF</a></li>
+          <li><a href="/#pricing" class="nav-cta">Pro ($39)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" style="padding:44px 0 40px;">
+      <div class="container" style="max-width:920px;">
+        <p class="eyebrow">FREE GENERATIVE ENGINE OPTIMIZATION (GEO) DIAGNOSTIC</p>
+        <h1>AI Search, <code>/llms.txt</code> &amp; Crawler Access Checker</h1>
+        <p class="lead">
+          Check in 5 seconds whether a prospect’s site is silently blocking <strong>GPTBot</strong>, <strong>OAI-SearchBot</strong>, <strong>ClaudeBot</strong>, <strong>PerplexityBot</strong>, or <strong>Google-Extended</strong>—plus inspect <code>/llms.txt</code>, JSON-LD entity markup, and generate a starter <code>llms.txt</code> file automatically.
+        </p>
+
+        <form id="geo-form" class="audit-form" novalidate>
+          <div class="audit-input-group">
+            <label for="geo-url">Website URL to inspect for AI Search readiness</label>
+            <div class="audit-row">
+              <input id="geo-url" name="url" type="url" placeholder="https://example.com" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+              <button id="geo-submit" type="submit" class="btn btn-primary">Check AI Search Readiness</button>
+            </div>
+            <p class="form-hint">Quick tests:
+              <button type="button" class="sample-pill" data-url="https://stripe.com">stripe.com</button>
+              <button type="button" class="sample-pill" data-url="https://linear.app">linear.app</button>
+              <button type="button" class="sample-pill" data-url="https://pitchscope.louis-gilson.workers.dev">pitchscope</button>
+            </p>
+          </div>
+        </form>
+
+        <div id="geo-status" class="status-msg" role="status" aria-live="polite" hidden></div>
+
+        <section id="geo-result" class="result-card" hidden>
+          <div class="result-top">
+            <div>
+              <span class="mono-tag">AI SEARCH / GEO DIAGNOSTIC</span>
+              <h2 id="geo-domain" style="margin:4px 0;font-size:1.6rem;"></h2>
+              <p id="geo-summary" class="mono-muted"></p>
+            </div>
+            <div class="res-score-box">
+              <div id="geo-score" class="res-score-num">0</div>
+              <div id="geo-grade" class="mono-tag">GEO GRADE</div>
+            </div>
+          </div>
+
+          <h3 style="margin:22px 0 10px;">AI Search Bot Access Matrix (<code>/robots.txt</code>)</h3>
+          <div id="bot-grid" class="pillars-grid" style="margin-top:8px;"></div>
+
+          <div class="result-columns" style="margin-top:20px;">
+            <div class="res-col">
+              <h3>GEO &amp; Entity Findings (8 Checks)</h3>
+              <div id="geo-checks" class="qw-list"></div>
+            </div>
+
+            <div class="res-col">
+              <h3>Auto-Generated Starter <code>/llms.txt</code></h3>
+              <p class="mono-muted" style="margin-bottom:8px;">Customize and upload to the domain root so AI answer engines cite accurate company facts.</p>
+              <label for="llms-template" class="small-label">Starter llms.txt</label>
+              <textarea id="llms-template" class="pitch-textarea" rows="12"></textarea>
+              <div class="res-actions">
+                <button id="copy-llms-btn" type="button" class="btn btn-primary">Copy /llms.txt Template</button>
+                <a href="/#pricing" class="btn btn-secondary">Export White-Label Client PDF</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 PitchScope · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></span>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/">42-Point Audit</a></li>
+          <li><a href="/agency-pitch-generator">Pitch Generator</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const BOTS = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'];
+      const form = document.getElementById('geo-form');
+      const input = document.getElementById('geo-url');
+      const btn = document.getElementById('geo-submit');
+      const status = document.getElementById('geo-status');
+      const card = document.getElementById('geo-result');
+
+      function setStatus(msg, err = false) {
+        status.textContent = msg;
+        status.classList.toggle('is-error', err);
+        status.hidden = !msg;
+      }
+
+      async function runGeo(raw) {
+        const cleaned = String(raw || '').trim();
+        if (!cleaned) {
+          setStatus('Enter a public website URL to scan.', true);
+          input.focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Scanning...';
+        setStatus(`Checking /robots.txt AI crawlers, /llms.txt, and JSON-LD entities on ${cleaned}...`);
+        try {
+          const res = await fetch(`/api/audit?url=${encodeURIComponent(cleaned)}`);
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            setStatus(data.error || 'Could not inspect that domain.', true);
+            return;
+          }
+          const rep = data.report;
+          const geo = rep.pillars.aiGeo;
+          card.hidden = false;
+          document.getElementById('geo-domain').textContent = rep.domain;
+          document.getElementById('geo-summary').textContent = `Overall site score: ${rep.overallScore}/100 (${rep.overallGrade}) · /llms.txt: ${rep.meta.llmsTxtPresent ? 'Present' : 'Missing'} · Schemas: ${(rep.meta.schemaTypes || []).join(', ') || 'None'}`;
+          document.getElementById('geo-score').textContent = String(geo.score);
+          document.getElementById('geo-grade').textContent = `GEO GRADE ${geo.grade}`;
+
+          const blocked = new Set(rep.meta.blockedAiBots || []);
+          const botGrid = document.getElementById('bot-grid');
+          botGrid.replaceChildren();
+          for (const bot of BOTS) {
+            const tile = document.createElement('div');
+            tile.className = 'pillar-tile';
+            const name = document.createElement('div');
+            name.style.fontWeight = '700';
+            name.style.marginBottom = '6px';
+            name.textContent = bot;
+            const badge = document.createElement('span');
+            const isBlocked = blocked.has(bot);
+            badge.className = `badge ${isBlocked ? 'badge-fail' : 'badge-pass'}`;
+            badge.textContent = isBlocked ? 'BLOCKED' : 'ALLOWED';
+            tile.append(name, badge);
+            botGrid.appendChild(tile);
+          }
+
+          const checksEl = document.getElementById('geo-checks');
+          checksEl.replaceChildren();
+          for (const c of rep.checks.filter((x) => x.pillar === 'aiGeo')) {
+            const box = document.createElement('div');
+            box.className = 'qw-box';
+            const head = document.createElement('div');
+            head.className = 'qw-box-head';
+            const badge = document.createElement('span');
+            badge.className = `badge badge-${c.status}`;
+            badge.textContent = c.status.toUpperCase();
+            const title = document.createElement('strong');
+            title.textContent = c.title;
+            head.append(badge, title);
+            const obs = document.createElement('p');
+            obs.textContent = `Observed: ${c.observed}`;
+            const fix = document.createElement('p');
+            fix.textContent = `Fix: ${c.recommendation}`;
+            box.append(head, obs, fix);
+            checksEl.appendChild(box);
+          }
+
+          const starter = [
+            `# ${rep.pageTitle || rep.domain}`,
+            '',
+            `> Official AI discovery summary for ${rep.domain}.`,
+            '',
+            '## Core Services & Offerings',
+            '- [Primary service or product offering]',
+            '- [Target customer / service area]',
+            '- [Transparent pricing or engagement model]',
+            '',
+            '## Key Pages',
+            `- Homepage: ${rep.url}`,
+            `- About: https://${rep.domain}/about`,
+            `- Contact: https://${rep.domain}/contact`,
+            `- Sitemap: https://${rep.domain}/sitemap.xml`,
+            '',
+            '## Structured Entities',
+            `- Detected JSON-LD types: ${(rep.meta.schemaTypes || []).join(', ') || 'Add Organization / LocalBusiness + FAQPage schema'}`
+          ].join('\n');
+          document.getElementById('llms-template').value = starter;
+          setStatus(`AI Search (GEO) check complete for ${rep.domain}: ${geo.score}/100 (${geo.grade}).`);
+        } catch {
+          setStatus('Network error reaching audit API. Please retry.', true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Check AI Search Readiness';
+        }
+      }
+
+      form.addEventListener('submit', (e) => { e.preventDefault(); runGeo(input.value); });
+      document.querySelectorAll('[data-url]').forEach((b) => {
+        b.addEventListener('click', () => { input.value = b.dataset.url; runGeo(b.dataset.url); });
+      });
+      document.getElementById('copy-llms-btn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(document.getElementById('llms-template').value);
+        setStatus('Starter /llms.txt copied to clipboard.');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -477,6 +477,86 @@ def generate_pinterest_pin():
     img.save(STORE / "pinterest-pin-1000x1500.png", "PNG")
 
 
+def generate_pinterest_pin_geo():
+    w, h = 1000, 1500
+    img = Image.new("RGB", (w, h), INK)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, w, 18], fill=ACCENT)
+
+    icon = draw_brand_icon(74).convert("RGB")
+    img.paste(icon, (72, 72))
+    d.text((166, 86), "PitchScope", fill=SURFACE, font=get_font(42, bold=True))
+
+    d.text((72, 196), "FREE 5-SECOND AI SEARCH (GEO) TOOL", fill=(253, 186, 116), font=get_font(22, bold=True, mono=True))
+    d.text((72, 244), "Is Your Website", fill=SURFACE, font=get_font(76, bold=True))
+    d.text((72, 328), "Silently Blocking", fill=SURFACE, font=get_font(76, bold=True))
+    d.text((72, 412), "AI Search Bots?", fill=ACCENT, font=get_font(76, bold=True))
+
+    cx, cy, cw, ch = 72, 544, 856, 650
+    d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill=PAPER)
+    d.text((cx + 40, cy + 36), "INSTANT ROBOTS.TXT + LLMS.TXT CHECKER", fill=ACCENT, font=get_font(20, bold=True, mono=True))
+    d.text((cx + 40, cy + 74), "Audit All 6 AI Crawlers + JSON-LD", fill=INK, font=get_font(30, bold=True))
+
+    bots = [
+        ("GPTBot", "BLOCKED", FAIL_BG, FAIL_FG, "ChatGPT Search & training crawler"),
+        ("PerplexityBot", "BLOCKED", FAIL_BG, FAIL_FG, "Perplexity AI answer citations"),
+        ("ClaudeBot", "ALLOWED", PASS_BG, PASS_FG, "Anthropic web discovery crawler"),
+        ("/llms.txt File", "MISSING", WARN_BG, WARN_FG, "Auto-generates ready-to-paste starter file"),
+    ]
+    ry = cy + 150
+    for name, st, bg, fg, desc in bots:
+        d.rounded_rectangle([cx + 40, ry, cx + cw - 40, ry + 104], radius=12, fill=SURFACE, outline=LINE, width=1)
+        d.text((cx + 66, ry + 20), name, fill=INK, font=get_font(26, bold=True, mono=True))
+        draw_badge(d, cx + cw - 205, ry + 24, st, bg, fg)
+        d.text((cx + 66, ry + 62), desc, fill=MUTED, font=get_font(20))
+        ry += 120
+
+    d.rounded_rectangle([72, 1260, w - 72, 1412], radius=18, fill=ACCENT)
+    d.text((112, 1290), "Check Any Domain Free (No Signup)", fill=SURFACE, font=get_font(36, bold=True))
+    d.text((112, 1348), "pitchscope.louis-gilson.workers.dev/ai-search-audit", fill=SURFACE, font=get_font(21, bold=True, mono=True))
+
+    img.save(STORE / "pinterest-pin-2-geo-llmstxt.png", "PNG")
+
+
+def generate_pinterest_pin_pitch():
+    w, h = 1000, 1500
+    img = Image.new("RGB", (w, h), PAPER)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, w, 18], fill=PASS_FG)
+
+    icon = draw_brand_icon(74).convert("RGB")
+    img.paste(icon, (72, 72))
+    d.text((166, 86), "PitchScope", fill=INK, font=get_font(42, bold=True))
+
+    d.text((72, 196), "FREE AGENCY COLD OUTREACH GENERATOR", fill=PASS_FG, font=get_font(22, bold=True, mono=True))
+    d.text((72, 244), "Turn Any URL Into", fill=INK, font=get_font(74, bold=True))
+    d.text((72, 326), "3 Proof-Backed", fill=INK, font=get_font(74, bold=True))
+    d.text((72, 408), "Client Pitch Emails", fill=PASS_FG, font=get_font(74, bold=True))
+
+    cx, cy, cw, ch = 72, 540, 856, 656
+    d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill=SURFACE, outline=INK, width=3)
+    d.text((cx + 40, cy + 36), "PASTE PROSPECT URL -> GET 3 REAL ANGLES", fill=MUTED, font=get_font(20, bold=True, mono=True))
+
+    angles = [
+        ("ANGLE 1", "AI Search & GEO Visibility", "Cites blocked AI bots, missing /llms.txt & JSON-LD"),
+        ("ANGLE 2", "Conversion & Lead Leaks", "Flags missing hero CTA, form friction & tracking gaps"),
+        ("ANGLE 3", "WCAG 2.2 & Speed Quick Wins", "Highlights low contrast, slow TTFB & unlabeled fields"),
+    ]
+    ry = cy + 106
+    for tag, title, sub in angles:
+        d.rounded_rectangle([cx + 40, ry, cx + cw - 40, ry + 150], radius=14, fill=PAPER, outline=LINE, width=1)
+        draw_badge(d, cx + 66, ry + 22, tag, PASS_BG, PASS_FG)
+        d.text((cx + 66, ry + 62), title, fill=INK, font=get_font(28, bold=True))
+        d.text((cx + 66, ry + 102), sub, fill=MUTED, font=get_font(21))
+        ry += 170
+
+    d.rounded_rectangle([72, 1260, w - 72, 1412], radius=18, fill=INK)
+    d.text((112, 1290), "Generate Free Client Pitches Now", fill=SURFACE, font=get_font(36, bold=True))
+    d.text((112, 1348), "pitchscope.louis-gilson.workers.dev/agency-pitch-generator", fill=(253, 186, 116), font=get_font(19, bold=True, mono=True))
+
+    img.save(STORE / "pinterest-pin-3-agency-pitch.png", "PNG")
+
+
 if __name__ == "__main__":
     generate_icons()
     generate_og_image()
@@ -485,4 +565,6 @@ if __name__ == "__main__":
     generate_screenshot_2()
     generate_screenshot_3()
     generate_pinterest_pin()
-    print("Generated all PitchScope icons, OG image, promo tile, 3 screenshots, and Pinterest pin.")
+    generate_pinterest_pin_geo()
+    generate_pinterest_pin_pitch()
+    print("Generated all PitchScope icons, OG image, promo tile, 3 screenshots, and 3 Pinterest pins.")

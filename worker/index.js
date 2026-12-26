@@ -2,7 +2,8 @@ import { evaluateAudit } from '../extension/src/audit-core.js';
 import {
   validatePublicUrl,
   extractTelemetryFromHtml,
-  verifySignedLicenseKey
+  verifySignedLicenseKey,
+  deriveSessionLicenseKey
 } from './audit-html.js';
 
 const CORS_HEADERS = {
@@ -203,6 +204,49 @@ async function handleVerifyLicense(request, env) {
   }, 200);
 }
 
+async function handleClaimKey(request, env) {
+  if (request.method !== 'GET') {
+    return jsonResponse({ ok: false, error: 'Use GET with ?session_id=...' }, 405);
+  }
+  const sessionId = (new URL(request.url).searchParams.get('session_id') || '').trim();
+  if (!/^cs_(live|test)_[A-Za-z0-9_]{10,120}$/.test(sessionId)) {
+    return jsonResponse({ ok: false, error: 'Missing or invalid Stripe Checkout session_id.' }, 400);
+  }
+  if (!env.LICENSE_SIGNING_SECRET || !env.STRIPE_SECRET_KEY) {
+    return jsonResponse({
+      ok: false,
+      manualFallback: true,
+      error: 'Automatic instant key claim is finalizing setup. Forward your Stripe receipt to louis.gilson@gmail.com to receive your Pro Founder Pass key promptly.'
+    }, 503);
+  }
+
+  let stripeRes;
+  try {
+    stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` }
+    });
+  } catch {
+    return jsonResponse({ ok: false, error: 'Could not reach Stripe to confirm payment. Refresh in a few seconds.' }, 502);
+  }
+
+  if (!stripeRes.ok) {
+    return jsonResponse({ ok: false, error: 'Checkout session not found or expired.' }, 404);
+  }
+
+  const session = await stripeRes.json();
+  if (session.payment_status !== 'paid') {
+    return jsonResponse({ ok: false, error: `Payment is currently "${session.payment_status || 'pending'}". Refresh once payment settles.` }, 402);
+  }
+
+  const licenseKey = await deriveSessionLicenseKey(session.id, env.LICENSE_SIGNING_SECRET);
+  return jsonResponse({
+    ok: true,
+    key: licenseKey,
+    plan: 'founder-pro',
+    email: session.customer_details?.email || ''
+  }, 200);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -217,6 +261,10 @@ export default {
 
     if (url.pathname === '/api/verify-license') {
       return handleVerifyLicense(request, env);
+    }
+
+    if (url.pathname === '/api/claim-key') {
+      return handleClaimKey(request, env);
     }
 
     if (url.pathname === '/api/health') {

@@ -469,3 +469,32 @@ export async function verifySignedLicenseKey(rawKey, secret) {
   }
   return diff === 0;
 }
+
+/**
+ * Deterministically derive a valid signed Pro license key from a paid Stripe Checkout Session ID.
+ * Enables stateless, instant self-serve fulfillment at /claim?session_id={CHECKOUT_SESSION_ID}.
+ */
+export async function deriveSessionLicenseKey(sessionId, secret) {
+  const cleanedId = String(sessionId || '').trim();
+  if (!cleanedId || !secret) {
+    throw new Error('Both sessionId and secret are required');
+  }
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(String(secret)),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const digest = new Uint8Array(
+    await crypto.subtle.sign('HMAC', key, enc.encode(`SESSION:${cleanedId}`))
+  );
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let segment = '';
+  for (let i = 0; i < 6; i += 1) {
+    segment += alphabet[digest[i] % alphabet.length];
+  }
+  const sig = await computeLicenseSignature(segment, secret);
+  return `PSPRO-${segment}-${sig}`;
+}

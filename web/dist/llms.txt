@@ -14,7 +14,9 @@
 - PitchScope Pro Founder Pass: $39 one-time — watermark-free white-label PDF/HTML exports, unlimited local audit history, Before/After diffs, and bulk CRM CSV exports.
 
 ## Canonical Pages
-- Homepage & Live URL Auditor: https://pitchscope.louis-gilson.workers.dev/
+- Homepage & Live 42-Point URL Auditor: https://pitchscope.louis-gilson.workers.dev/
+- Free AI Search (GEO) & /llms.txt Checker: https://pitchscope.louis-gilson.workers.dev/ai-search-audit
+- Free Website Audit Cold Pitch Email Generator: https://pitchscope.louis-gilson.workers.dev/agency-pitch-generator
 - Interactive White-Label Sample Report: https://pitchscope.louis-gilson.workers.dev/sample-report
 - Privacy Policy: https://pitchscope.louis-gilson.workers.dev/privacy
 - Terms of Service: https://pitchscope.louis-gilson.workers.dev/terms
