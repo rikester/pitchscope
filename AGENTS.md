@@ -33,3 +33,5 @@
 - **Windows PowerShell:** Use `;` instead of `&&` when chaining shell commands.
 - **Cloudflare Workers same-origin self-audit:** Never externally `fetch()` the Worker's own `*.workers.dev` origin from inside `/api/audit` (Cloudflare returns 404/blocks same-zone self-subrequests); route matching `check.origin === selfOrigin` directly through `env.ASSETS.fetch(...)`.
 - **ZIP path separators:** Always package Chrome/Edge/Firefox ZIPs with forward-slash (`/`) paths via Python `zipfile` (never Windows backslashes).
+- **Automated Stripe fulfillment:** `/api/claim-key?session_id=...` + `/claim` verifies paid Stripe Checkout sessions via `STRIPE_SECRET_KEY` and deterministically mints a valid signed `PSPRO-...` key via `deriveSessionLicenseKey()` with zero database required.
+- **Public repo privacy:** Keep `prospects_*.csv` gitignored so prospect emails are never pushed to the public GitHub repository.

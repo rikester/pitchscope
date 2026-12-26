@@ -8,3 +8,4 @@ Thumbs.db
 __pycache__/
 *.pyc
 dist-packages/*.tmp
+prospects_*.csv
